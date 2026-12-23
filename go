@@ -3,10 +3,12 @@
 # and starts it. Every step says what it does and asks first.
 set -euo pipefail
 url=https://attpack.github.io/desk-setup
-sum=ee86d536eef5a51cce566667955588a0dd4d626aea44b649b09ea0ff0c34f832
+sum=771fefdd142f7bc40f94b15c9fcbac0a96409804a919e667465a308aecd2407d
 dir=$(mktemp -d)
 echo "Downloading the setup..."
 curl -fsSL "$url/desk-picks.tar.gz" -o "$dir/setup.tar.gz"
 echo "$sum  $dir/setup.tar.gz" | sha256sum -c --quiet - || { echo "The download was damaged. Try again."; exit 1; }
 tar -C "$dir" -xzf "$dir/setup.tar.gz"
-exec bash "$dir/desk-picks/desk-stack" install "$@" </dev/tty
+# Piped from curl, stdin is the script itself: answer from the keyboard.
+if { : </dev/tty; } 2>/dev/null; then exec bash "$dir/desk-picks/desk-stack" install "$@" </dev/tty
+else exec bash "$dir/desk-picks/desk-stack" install "$@" </dev/null; fi
