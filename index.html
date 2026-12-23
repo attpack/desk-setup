@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your Omarchy computer</title>
+<meta name="claude:search" content="A step-by-step guide for people new to Linux to setting up an Omarchy computer from one line typed in a terminal. It shows the two-window setup, a small helper AI on the right that explains each step, the six steps with what each asks, and what to do after a restart. Like a printed quick-start leaflet on a deep navy page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#25336b;--ink:#eef1fb;--soft:#aeb8dc;--blue:#3b4fd8;--teal:#4fc1c6;--sun:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--teal)}
+code,kbd,.term{font-family:"Red Hat Mono",ui-monospace,monospace}
+kbd{background:var(--panel);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:.92em;white-space:nowrap}
+.band{padding-block:clamp(30px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:19px;color:var(--soft)}
+.go{background:#050a1f;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0 8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.go code{flex:1 1 260px;font-size:15.5px;color:var(--sun);overflow-wrap:anywhere}
+button{font:600 15px "Red Hat Text",sans-serif;background:var(--teal);color:#06122e;border:0;border-radius:9px;min-height:44px;padding:0 18px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.small{font-size:14px;color:var(--soft)}
+/* the picture: two windows side by side */
+.screen{background:#060c24;border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;box-shadow:0 30px 60px -30px #000}
+.win{background:var(--panel);border:2px solid var(--line);border-radius:9px;padding:12px;font-size:13px;line-height:1.5;min-height:300px}
+.win.on{border-color:var(--teal)}
+.win b{display:block;font:600 13px "Red Hat Text",sans-serif;color:var(--soft);margin-bottom:8px}
+.term{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ok{color:var(--teal)}.now{color:var(--sun)}.dim{color:#7581b0}
+.q{background:#1b2a5e;border-radius:8px;padding:7px 10px;margin:8px 0 6px;margin-left:18%}
+.a{background:#0e1738;border-radius:8px;padding:7px 10px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px;font-size:13.5px;color:var(--soft);text-align:center}
+/* rail */
+.rail{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.rail li{flex:1 1 140px;background:var(--panel);border-top:5px solid var(--c);padding:10px 12px;border-radius:4px}
+.rail a{color:var(--ink);text-decoration:none;font-weight:600}
+.rail span{display:block;font-size:13.5px;color:var(--soft)}
+/* steps */
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;background:var(--panel);border-radius:12px;padding:22px clamp(16px,2.5vw,28px)}
+.n{font:800 44px/1 "Red Hat Display",sans-serif;color:var(--c)}
+.step .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px}
+.step h4{margin:0 0 4px;font-size:14px;color:var(--c)}
+.step p,.step ul{margin:0 0 10px}
+.step ul{padding-left:20px}
+.alt{background:#0f1a40}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;padding:0;list-style:none;margin:0}
+.keys li{padding:10px 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.warn{border-left:5px solid var(--red);padding:4px 0 4px 16px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:860px){.top,.two,.step .cols{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:4px}.n{font-size:34px}}
+@media(max-width:520px){.screen,.cap{grid-template-columns:minmax(0,1fr)}.win{min-height:0}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>Type one line, then answer a few questions</h1>
+    <p class="lead">This sets up your Omarchy computer around what you want it to do: everyday use, gaming, music, your own AI. A small helper AI sits beside the setup and explains every step. You only decide; it does the typing.</p>
+    <p id="online">Open a terminal with <kbd>Super</kbd> + <kbd>Enter</kbd> (Super is the key with the Windows logo), paste this line with <kbd>Super</kbd> + <kbd>V</kbd>, then press <kbd>Enter</kbd>:</p>
+    <div class="go" id="goBox"><code id="goLine">curl -fsSL https://attpack.github.io/desk-setup/go | bash</code><button id="copy" type="button">Copy</button></div>
+    <p class="small" id="offline">Got the setup as a file instead? Open a terminal and type <code>bash ~/Downloads/desk-picks/desk-stack install</code>.</p>
+    <p class="small">About 20 to 40 minutes, most of it downloads. Keep the computer plugged in and online.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="screen" aria-label="The setup on the left, the helper AI on the right">
+      <div class="win"><b>Setup (left)</b><div class="term"><span class="ok">✓ Update Omarchy</span> › <span class="ok">✓ Start the setup helper</span> › <span class="now">● Choose what this computer is for</span> › <span class="dim">Choose and install apps › Set up your own AI › Finish</span>
+<span class="dim">Step 3 of 6</span>
+
+What do you want this computer to do?
+ [x] Everyday desktop
+ [x] Music, films and TV
+ [ ] Gaming
+ [<span class="now">x</span>] Make music
+ [ ] Local AI</div></div>
+      <div class="win on"><b>Setup helper (right)</b>
+        <div class="a">Hi! You're on step 3: choosing what this computer is for. Tick the goals you'll use; each one adds a list of apps next.</div>
+        <div class="q">I make beats. Which goal is mine?</div>
+        <div class="a">Make music. Next you can pick from REAPER, Bitwig, LMMS and a few synths; some are already ticked.</div>
+        <div class="q">Can I change this later?</div>
+        <div class="a">Yes. Type desk-picks in a terminal any time to add or drop goals.</div>
+      </div>
+    </div>
+    <figcaption class="cap"><span>You answer here, with the keyboard</span><span>Click here and type to ask anything</span></figcaption>
+  </figure>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Six steps, always shown at the top</h2>
+  <p>Every screen starts with a line like the one in the picture: a tick for steps done, a dash for steps you skipped, a yellow dot for where you are, then "Step 3 of 6". The helper sees the same line, so you can always ask it "where am I?"</p>
+  <ul class="rail" id="rail"></ul>
+</div></section>
+
+<section class="band"><div class="wrap steps" id="steps"></div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>Keys you'll use</h2>
+    <ul class="keys">
+      <li><kbd>↑</kbd> <kbd>↓</kbd> move through a list</li>
+      <li><kbd>x</kbd> or <kbd>Tab</kbd> tick or untick the line you're on</li>
+      <li><kbd>Enter</kbd> save the list and move on</li>
+      <li><kbd>Esc</kbd> go back one list</li>
+      <li><kbd>Super</kbd> + <kbd>←</kbd> / <kbd>→</kbd> move between the two windows (or click)</li>
+      <li><kbd>Super</kbd> + <kbd>V</kbd> paste, in a terminal too</li>
+      <li><kbd>Super</kbd> + <kbd>K</kbd> every Omarchy shortcut</li>
+      <li><kbd>Super</kbd> + <kbd>W</kbd> close a window</li>
+    </ul>
+    <p class="small" style="margin-top:12px">The space bar does nothing in the lists. When you're asked a yes-or-no question, type <kbd>y</kbd> or <kbd>n</kbd> and press <kbd>Enter</kbd>; just <kbd>Enter</kbd> picks the capital letter shown, as in [Y/n].</p>
+  </div>
+  <div>
+    <h2>Your password</h2>
+    <p>Installing asks for the password you log in with. Nothing appears while you type it, not even dots: that's normal. Type it and press <kbd>Enter</kbd>.</p>
+    <p class="warn">Only ever type your password into the setup's window, when it asks. The helper AI will never ask for it, and you should never give it to anyone.</p>
+    <h2 style="margin-top:28px">If it stops or restarts</h2>
+    <p>Nothing is lost. Open a terminal (<kbd>Super</kbd> + <kbd>Enter</kbd>), type <code>desk-stack</code> and press <kbd>Enter</kbd>. It shows where you were and carries on from there, skipping what's already done.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Afterwards</h2>
+    <p><code>desk-picks</code> in a terminal reopens the goals and app lists: add a goal, drop one, or tick apps you skipped. It shows what's ready and what's missing.</p>
+    <p><code>desk-stack update</code> brings Omarchy, your apps and the list up to date in one go.</p>
+    <p>If you chose Local AI, press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>A</kbd> and pick pi. Ask it anything about this computer, for example "what can my AI do?", or "install the apps for my new goal".</p>
+  </div>
+  <div>
+    <h2>What it doesn't do</h2>
+    <p>It doesn't copy anyone's settings or accounts: every app starts fresh and asks its own first questions. It installs nothing you didn't tick. Afterwards nothing of the setup runs in the background; only your own AI does, if you chose one.</p>
+    <p>The helper AI runs on this computer, offline. What you ask it never leaves the machine, and it's deleted at the end unless you chose your own AI.</p>
+  </div>
+</div></section>
+
+<footer class="band alt"><div class="wrap">Made for Omarchy. Extras marked "community" in the lists are made by other Omarchy users and aren't checked by the list's makers.</div></footer>
+
+<script>
+{
+  const steps = [
+    {t:"Update Omarchy", c:"#3b4fd8", s:"Brings the system up to date",
+     does:"Updates Omarchy and everything already installed, so the rest starts from current versions. It may ask for your password and ask to restart.",
+     you:["Say yes to the update (recommended).","If it restarts: log in, open a terminal, type desk-stack. Setup carries on at step 2."],
+     helper:"Not yet: it starts in step 2."},
+    {t:"Start the setup helper", c:"#4fc1c6", s:"A small AI in a window on the right",
+     does:"Downloads a small AI (about 2 GB, chosen to fit this computer) and opens it in a window beside the setup. While it downloads you carry on; it appears when ready.",
+     you:["Say yes to have it (recommended if you're new to Linux), or no to go on without.","Press Enter if you'd rather not wait for the download: it joins in later."],
+     helper:"Click its window and type a question, then Enter. It knows which step you're on and what each choice means. It can't install anything or change your settings."},
+    {t:"Choose what this computer is for", c:"#8fd0a8", s:"Tick your goals",
+     does:"Shows a list of goals: everyday use, gaming, streaming, music, video, photos, coding, remote access, VPN and passwords, your own AI. Each goal brings its own list of apps next.",
+     you:["Tick only what you'll use. You can add more later.","Tick Local AI if you'd like an AI assistant on this computer for good."],
+     helper:"\"What does this goal mean?\" \"I mostly watch films and play a few games, what should I tick?\""},
+    {t:"Choose and install apps", c:"#f7e463", s:"One short list per goal",
+     does:"For each goal, a list of apps with a line about each. The suggested ones are ticked already. Then it shows everything it's about to install, asks once, and installs.",
+     you:["Untick what you don't want; tick what catches your eye.","Esc goes back to the previous list. Enter on the last list shows the summary.","Type your password when asked (nothing shows while you type)."],
+     helper:"\"What's the difference between REAPER and Bitwig?\" \"Is it fine to skip this?\""},
+    {t:"Set up your own AI", c:"#f29b4c", s:"Only if you chose Local AI",
+     does:"If Local AI is one of your goals, this picks the best AI for this computer, checked live against its memory and graphics, and opens its own checklist (chat, coding agent, pictures, voice). The small helper hands over to it. If Local AI isn't a goal, this step is skipped.",
+     you:["Tick what you'd like your AI to do. Downloads can be large: it tells you the size first."],
+     helper:"It closes before this step to free memory; your own AI takes over at the end."},
+    {t:"Finish", c:"#e8452c", s:"What's ready, what to do next",
+     does:"Shows which goals are fully set up, what's missing and why, and how to reach your AI. Then it removes the small helper, and offers to remove anything it installed only for the helper.",
+     you:["Read the summary. Press Enter to close the helper and finish."],
+     helper:"Deleted here, unless it became your own AI."}
+  ];
+  const esc = v => String(v).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+  document.getElementById("rail").innerHTML = steps.map((x,i) =>
+    `<li style="--c:${x.c}"><a href="#step-${i+1}">${i+1}. ${esc(x.t)}</a><span>${esc(x.s)}</span></li>`).join("");
+  document.getElementById("steps").innerHTML = steps.map((x,i) =>
+    `<article class="step" id="step-${i+1}" style="--c:${x.c}"><div class="n">${i+1}</div><div>
+      <h3>${esc(x.t)}</h3><p>${esc(x.does)}</p>
+      <div class="cols"><div><h4>You</h4><ul>${x.you.map(y=>`<li>${esc(y)}</li>`).join("")}</ul></div>
+      <div><h4>The helper</h4><p>${esc(x.helper)}</p></div></div></div></article>`).join("");
+
+  const line = document.getElementById("goLine");
+  if (line.textContent.includes("https://attpack.github.io/desk-setup") || line.textContent.startsWith("curl -fsSL /go")) {
+    document.getElementById("goBox").hidden = true;
+    document.getElementById("online").hidden = true;
+    document.getElementById("offline").classList.remove("small");
+  }
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(line.textContent); btn.textContent = "Copied"; }
+    catch { btn.textContent = "Select and copy"; }
+    setTimeout(() => btn.textContent = "Copy", 2000);
+  });
+}
+</script>
+</body>
+</html>
