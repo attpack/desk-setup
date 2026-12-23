@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up your Omarchy computer</title>
-<meta name="claude:search" content="A step-by-step guide for people new to Linux to setting up an Omarchy computer from one line typed in a terminal. It shows the two-window setup, a small helper AI on the right that explains each step, the six steps with what each asks, and what to do after a restart. Like a printed quick-start leaflet on a deep navy page.">
+<meta name="claude:search" content="A step-by-step guide for people new to Linux to setting up an Omarchy computer from one line typed in a terminal. It shows the setup window with its goal tree and the terminal beside it as a live log, a small helper AI that explains each step, the five steps with what each asks, and what to do after a restart. Like a printed quick-start leaflet on a deep navy page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +40,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .ok{color:var(--teal)}.now{color:var(--sun)}.dim{color:#7581b0}
 .q{background:#1b2a5e;border-radius:8px;padding:7px 10px;margin:8px 0 6px;margin-left:18%}
 .a{background:#0e1738;border-radius:8px;padding:7px 10px}
+.screen{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;font:12px "Red Hat Mono",monospace;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.tabs .now{color:var(--ink);border-bottom:2px solid var(--teal)}
+.node{border:1px solid var(--line);border-radius:7px;padding:5px 8px;margin:6px 0 4px;font-weight:600}
+.node.on{border-color:var(--teal)}
+.kids{margin-left:12px;padding-left:12px;border-left:2px solid var(--teal);display:grid;gap:4px}
+.leaf{background:#0e1738;border-radius:6px;padding:3px 8px;font-size:12.5px}
+.leaf i{font-style:normal;font-size:11px;color:var(--sun);margin-left:6px}
+.win .a{margin-top:8px;font-size:12.5px}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px;font-size:13.5px;color:var(--soft);text-align:center}
 /* rail */
 .rail{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
@@ -69,38 +78,36 @@ footer{color:var(--soft);font-size:14px}
 <section class="band"><div class="wrap top">
   <div>
     <h1>Type one line, then answer a few questions</h1>
-    <p class="lead">This sets up your Omarchy computer around what you want it to do: everyday use, gaming, music, your own AI. A small helper AI sits beside the setup and explains every step. You only decide; it does the typing.</p>
+    <p class="lead">This sets up your Omarchy computer around what you want it to do: everyday use, gaming, music, your own AI. You choose in a window with tabs, by clicking; the terminal beside it shows every install as it happens. A small helper AI explains each step. You only decide; it does the typing.</p>
     <div class="go" id="goBox"><code id="goLine" data-url="https://attpack.github.io/desk-setup">curl -fsSL https://attpack.github.io/desk-setup/go | bash</code><button id="copy" type="button">Copy</button></div>
     <p class="how" id="online">Click <b>Copy</b>, press <kbd>Super</kbd> + <kbd>Enter</kbd> to open a terminal, then middle-click in it (or press <kbd>Super</kbd> + <kbd>V</kbd>) to paste, and press <kbd>Enter</kbd>. Super is the key with the Windows logo.</p>
     <p class="small" id="offline">Got the setup as a file instead? Open a terminal and type <code>bash ~/Downloads/desk-picks/desk-stack install</code>.</p>
     <p class="small">About 20 to 40 minutes, most of it downloads. Keep the computer plugged in and online.</p>
   </div>
   <figure style="margin:0">
-    <div class="screen" aria-label="The setup on the left, the helper AI on the right">
-      <div class="win"><b>Setup (left)</b><div class="term"><span class="ok">✓ Update Omarchy</span> › <span class="ok">✓ Start the setup helper</span> › <span class="now">● Choose what this computer is for</span> › <span class="dim">Choose and install apps › Set up your own AI › Finish</span>
-<span class="dim">Step 3 of 6</span>
-
-What do you want this computer to do?
- [x] Everyday desktop
- [x] Music, films and TV
- [ ] Gaming
- [<span class="now">x</span>] Make music
- [ ] Local AI</div></div>
-      <div class="win on"><b>Setup helper (right)</b>
-        <div class="a">Hi! You're on step 3: choosing what this computer is for. Tick the goals you'll use; each one adds a list of apps next.</div>
-        <div class="q">I make beats. Which goal is mine?</div>
-        <div class="a">Make music. Next you can pick from REAPER, Bitwig, LMMS and a few synths; some are already ticked.</div>
-        <div class="q">Can I change this later?</div>
-        <div class="a">Yes. Type desk-picks in a terminal any time to add or drop goals.</div>
+    <div class="screen" aria-label="The setup window on the left, its terminal on the right">
+      <div class="win on"><b>Setup window (left)</b>
+        <div class="tabs"><span>✓ Start</span><span class="now">Goals and apps</span><span>Community</span><span>Review</span></div>
+        <div class="node on">☑ Make music</div>
+        <div class="kids"><div class="leaf">☑ Low-latency audio <i>needed</i></div><div class="leaf">☑ REAPER <i>one of: a music app</i></div><div class="leaf">☐ Bitwig Studio</div><div class="leaf">☑ Surge XT</div></div>
+        <div class="node">☐ Gaming</div>
+        <div class="a">Helper: Make music needs a music app, and REAPER is the only one ticked. Tick another first, then you can untick it.</div>
       </div>
+      <div class="win"><b>Terminal (right)</b><div class="term"><span class="ok">✓ Update Omarchy</span> › <span class="ok">✓ Start the setup helper</span> › <span class="now">● Choose and install apps</span> › <span class="dim">Set up your own AI › Finish</span>
+<span class="dim">Step 3 of 5</span>
+
+The setup window opened.
+Choose there; installs show
+here, and here is where you
+type your password.</div></div>
     </div>
-    <figcaption class="cap"><span>You answer here, with the keyboard</span><span>Click here and type to ask anything</span></figcaption>
+    <figcaption class="cap"><span>You choose here, with the mouse</span><span>Installs show here; your password goes here</span></figcaption>
   </figure>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <h2>Six steps, always shown at the top</h2>
-  <p>Every screen starts with a line like the one in the picture: a tick for steps done, a dash for steps you skipped, a yellow dot for where you are, then "Step 3 of 6". The helper sees the same line, so you can always ask it "where am I?"</p>
+  <h2>Five steps, always shown in the terminal</h2>
+  <p>The terminal starts every step with a line like the one in the picture: a tick for steps done, a dash for steps you skipped, a yellow dot for where you are, then "Step 3 of 5". The helper sees the same line, so you can always ask it "where am I?"</p>
   <ul class="rail" id="rail"></ul>
 </div></section>
 
@@ -110,21 +117,19 @@ What do you want this computer to do?
   <div>
     <h2>Keys you'll use</h2>
     <ul class="keys">
-      <li><kbd>↑</kbd> <kbd>↓</kbd> move through a list</li>
-      <li><kbd>x</kbd> or <kbd>Tab</kbd> tick or untick the line you're on</li>
-      <li><kbd>Enter</kbd> save the list and move on</li>
-      <li><kbd>Esc</kbd> go back one list</li>
-      <li><kbd>Super</kbd> + <kbd>←</kbd> / <kbd>→</kbd> move between the two windows (or click)</li>
+      <li>Click a goal to tick it: its apps branch out below it. Click an app to tick or untick it</li>
+      <li>Click the tabs at the top to move around, or <b>Next</b> at the bottom</li>
+      <li><kbd>Super</kbd> + <kbd>←</kbd> / <kbd>→</kbd> move between the window and the terminal (or click)</li>
       <li><kbd>Super</kbd> + <kbd>V</kbd> paste, in a terminal too</li>
       <li><kbd>Super</kbd> + <kbd>K</kbd> every Omarchy shortcut</li>
       <li><kbd>Super</kbd> + <kbd>W</kbd> close a window</li>
     </ul>
-    <p class="small" style="margin-top:12px">The space bar does nothing in the lists. When you're asked a yes-or-no question, type <kbd>y</kbd> or <kbd>n</kbd> and press <kbd>Enter</kbd>; just <kbd>Enter</kbd> picks the capital letter shown, as in [Y/n].</p>
+    <p class="small" style="margin-top:12px">Before and after the setup window, the terminal asks a few questions. When you're asked a yes-or-no question, type <kbd>y</kbd> or <kbd>n</kbd> and press <kbd>Enter</kbd>; just <kbd>Enter</kbd> picks the capital letter shown, as in [Y/n].</p>
   </div>
   <div>
     <h2>Your password</h2>
     <p>Installing asks for the password you log in with. Nothing appears while you type it, not even dots: that's normal. Type it and press <kbd>Enter</kbd>.</p>
-    <p class="warn">Only ever type your password into the setup's window, when it asks. The helper AI will never ask for it, and you should never give it to anyone.</p>
+    <p class="warn">Only ever type your password into the terminal, when it asks. The helper AI will never ask for it, and you should never give it to anyone.</p>
     <h2 style="margin-top:28px">If it stops or restarts</h2>
     <p>Nothing is lost. After a restart, log in: the setup opens again by itself and carries on where it was, skipping what's already done.</p>
     <p>If it doesn't open, come back to this page and paste the same line again, or open a terminal and type <code>desk-stack</code>. Either way it carries on; it never starts over.</p>
@@ -154,18 +159,14 @@ What do you want this computer to do?
      does:"Updates Omarchy and everything already installed, so the rest starts from current versions. It may ask for your password and ask to restart.",
      you:["Say yes to the update (recommended).","If it restarts: just log in. The setup opens again by itself at step 2."],
      helper:"Not yet: it starts in step 2."},
-    {t:"Start the setup helper", c:"#4fc1c6", s:"A small AI in a window on the right",
-     does:"Downloads a small AI (about 2 GB, chosen to fit this computer) and opens it in a window beside the setup. While it downloads you carry on; it appears when ready.",
+    {t:"Start the setup helper", c:"#4fc1c6", s:"A small AI that explains each step",
+     does:"Downloads a small AI (about 2 GB, chosen to fit this computer). It lives in the right-hand panel of the setup window, and in its own window for the steps after. While it downloads you carry on; it joins in when ready.",
      you:["Say yes to have it (recommended if you're new to Linux), or no to go on without.","Press Enter if you'd rather not wait for the download: it joins in later."],
-     helper:"Click its window and type a question, then Enter. It follows the setup: on every new screen it starts fresh and says what that screen is for, and it knows every item on it. Ask it for an app that isn't on the lists, and the setup offers it to you before installing. It can't change anything itself."},
-    {t:"Choose what this computer is for", c:"#8fd0a8", s:"Tick your goals",
-     does:"Shows a list of goals: everyday use, gaming, streaming, music, video, photos, coding, remote access, VPN and passwords, your own AI. Each goal brings its own list of apps next.",
-     you:["Tick only what you'll use. You can add more later.","Tick Local AI if you'd like an AI assistant on this computer for good."],
-     helper:"\"What does this goal mean?\" \"I mostly watch films and play a few games, what should I tick?\""},
-    {t:"Choose and install apps", c:"#f7e463", s:"One short list per goal",
-     does:"For each goal, a list of apps with a line about each; the top of the screen says which list you're on (list 3 of 7) with a bar. The suggested ones are ticked already. After the last list it shows everything it's about to install, asks once, and installs.",
-     you:["Untick what you don't want; tick what catches your eye.","Esc goes back to the previous list. Enter on the last list shows the summary.","Type your password when asked (nothing shows while you type)."],
-     helper:"\"What's the difference between REAPER and Bitwig?\" \"Is it fine to skip this?\""},
+     helper:"Type a question and press Enter. On every new tab it starts fresh and says what that tab is for, and it sees what you've ticked. Ask it for an app that isn't on the lists, and the setup adds it to Review for you to keep or drop. It can't install anything itself."},
+    {t:"Choose and install apps", c:"#8fd0a8", s:"In the setup window, by clicking",
+     does:"A window opens with tabs. Goals and apps: tick what this computer is for (everyday use, gaming, streaming, music, video, photos, coding, remote access, VPN and passwords, your own AI), and each goal's apps branch out below it, the suggestions ticked. Community: optional plugins other people like. Review: everything at once, then one Install button. The terminal beside it shows each install.",
+     you:["Untick apps you don't want. A few can't be unticked while their goal is ticked, because the goal doesn't work without them; the window says why.","Press Install on Review. When the terminal asks for your password, click it, type it and press Enter (nothing shows while you type).","Press Continue the setup when it's done."],
+     helper:"\"I mostly watch films and play a few games, what should I tick?\" \"What's the difference between REAPER and Bitwig?\" \"I'd like Edge as my browser.\""},
     {t:"Set up your own AI", c:"#f29b4c", s:"Only if you chose Local AI",
      does:"If Local AI is one of your goals, this picks the best AI for this computer, checked live against its memory and graphics, and opens its own checklist (chat, coding agent, pictures, voice). The small helper hands over to it. If Local AI isn't a goal, this step is skipped.",
      you:["Tick what you'd like your AI to do. Downloads can be large: it tells you the size first."],
