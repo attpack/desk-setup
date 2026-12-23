@@ -126,7 +126,8 @@ What do you want this computer to do?
     <p>Installing asks for the password you log in with. Nothing appears while you type it, not even dots: that's normal. Type it and press <kbd>Enter</kbd>.</p>
     <p class="warn">Only ever type your password into the setup's window, when it asks. The helper AI will never ask for it, and you should never give it to anyone.</p>
     <h2 style="margin-top:28px">If it stops or restarts</h2>
-    <p>Nothing is lost. Open a terminal (<kbd>Super</kbd> + <kbd>Enter</kbd>), type <code>desk-stack</code> and press <kbd>Enter</kbd>. It shows where you were and carries on from there, skipping what's already done.</p>
+    <p>Nothing is lost. After a restart, log in: the setup opens again by itself and carries on where it was, skipping what's already done.</p>
+    <p>If it doesn't open, come back to this page and paste the same line again, or open a terminal and type <code>desk-stack</code>. Either way it carries on; it never starts over.</p>
   </div>
 </div></section>
 
@@ -151,18 +152,18 @@ What do you want this computer to do?
   const steps = [
     {t:"Update Omarchy", c:"#3b4fd8", s:"Brings the system up to date",
      does:"Updates Omarchy and everything already installed, so the rest starts from current versions. It may ask for your password and ask to restart.",
-     you:["Say yes to the update (recommended).","If it restarts: log in, open a terminal, type desk-stack. Setup carries on at step 2."],
+     you:["Say yes to the update (recommended).","If it restarts: just log in. The setup opens again by itself at step 2."],
      helper:"Not yet: it starts in step 2."},
     {t:"Start the setup helper", c:"#4fc1c6", s:"A small AI in a window on the right",
      does:"Downloads a small AI (about 2 GB, chosen to fit this computer) and opens it in a window beside the setup. While it downloads you carry on; it appears when ready.",
      you:["Say yes to have it (recommended if you're new to Linux), or no to go on without.","Press Enter if you'd rather not wait for the download: it joins in later."],
-     helper:"Click its window and type a question, then Enter. It knows which step you're on and what each choice means. It can't install anything or change your settings."},
+     helper:"Click its window and type a question, then Enter. It follows the setup: on every new screen it starts fresh and says what that screen is for, and it knows every item on it. Ask it for an app that isn't on the lists, and the setup offers it to you before installing. It can't change anything itself."},
     {t:"Choose what this computer is for", c:"#8fd0a8", s:"Tick your goals",
      does:"Shows a list of goals: everyday use, gaming, streaming, music, video, photos, coding, remote access, VPN and passwords, your own AI. Each goal brings its own list of apps next.",
      you:["Tick only what you'll use. You can add more later.","Tick Local AI if you'd like an AI assistant on this computer for good."],
      helper:"\"What does this goal mean?\" \"I mostly watch films and play a few games, what should I tick?\""},
     {t:"Choose and install apps", c:"#f7e463", s:"One short list per goal",
-     does:"For each goal, a list of apps with a line about each. The suggested ones are ticked already. Then it shows everything it's about to install, asks once, and installs.",
+     does:"For each goal, a list of apps with a line about each; the top of the screen says which list you're on (list 3 of 7) with a bar. The suggested ones are ticked already. After the last list it shows everything it's about to install, asks once, and installs.",
      you:["Untick what you don't want; tick what catches your eye.","Esc goes back to the previous list. Enter on the last list shows the summary.","Type your password when asked (nothing shows while you type)."],
      helper:"\"What's the difference between REAPER and Bitwig?\" \"Is it fine to skip this?\""},
     {t:"Set up your own AI", c:"#f29b4c", s:"Only if you chose Local AI",
