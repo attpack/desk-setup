@@ -3,7 +3,7 @@
 # from https://attpack.github.io/desk-setup, checks it, and starts it. Every change says what it does and asks first.
 set -euo pipefail
 url=https://attpack.github.io/desk-setup
-sum=e57398f8ab993de6063c556edfc86b44fafc52dac338ff7e37596ab853585160
+sum=e1579f2929675c1e9a7dec2d591bc3bb3ca3e3277e2d9ae71d8c4e9469f1e868
 dir=$(mktemp -d)
 echo "Downloading Desk..."
 curl -fsSL "$url/desk.tar.gz" -o "$dir/desk.tar.gz"
