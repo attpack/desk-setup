@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Set up your Omarchy computer</title>
+<title>Desk: set up your Omarchy computer</title>
 <meta name="claude:search" content="A step-by-step guide for people new to Linux to setting up an Omarchy computer from one line typed in a terminal. It shows the setup window with its goal tree and the terminal beside it as a live log, a small helper AI that explains each step, the five steps with what each asks, and what to do after a restart. Like a printed quick-start leaflet on a deep navy page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono&display=swap" rel="stylesheet">
@@ -77,55 +77,56 @@ footer{color:var(--soft);font-size:14px}
 
 <section class="band"><div class="wrap top">
   <div>
-    <h1>Type one line, then answer a few questions</h1>
-    <p class="lead">This sets up your Omarchy computer around what you want it to do: everyday use, gaming, music, your own AI. You choose in a window with tabs, by clicking; the terminal beside it shows every install as it happens. A small helper AI explains each step. You only decide; it does the typing.</p>
+    <h1>Desk: one line to set up your Omarchy computer, and look after it</h1>
+    <p class="lead">Desk sets up your computer around what you want it to do: everyday use, gaming, music, your own AI. You choose in a window with tabs, by clicking; the terminal beside it shows every change as it happens. A small helper AI explains anything you point at. Come back any time to add or remove apps, change defaults and tweaks, or check what's on the computer.</p>
     <div class="go" id="goBox"><code id="goLine" data-url="https://attpack.github.io/desk-setup">curl -fsSL https://attpack.github.io/desk-setup/go | bash</code><button id="copy" type="button">Copy</button></div>
     <p class="how" id="online">Click <b>Copy</b>, press <kbd>Super</kbd> + <kbd>Enter</kbd> to open a terminal, then middle-click in it (or press <kbd>Super</kbd> + <kbd>V</kbd>) to paste, and press <kbd>Enter</kbd>. Super is the key with the Windows logo.</p>
-    <p class="small" id="offline">Got the setup as a file instead? Open a terminal and type <code>bash ~/Downloads/desk-picks/desk-stack install</code>.</p>
-    <p class="small">About 20 to 40 minutes, most of it downloads. Keep the computer plugged in and online.</p>
+    <p class="small">You only need the line once: Desk adds itself to the Omarchy menu, so next time it's <kbd>Super</kbd> + <kbd>Space</kbd> → <b>Desk</b>. Each time, it fetches the newest Desk.</p>
+    <p class="small">The first visit takes 20 to 40 minutes, most of it downloads. Keep the computer plugged in and online.</p>
   </div>
   <figure style="margin:0">
-    <div class="screen" aria-label="The setup window on the left, its terminal on the right">
-      <div class="win on"><b>Setup window (left)</b>
-        <div class="tabs"><span>✓ Start</span><span class="now">Goals and apps</span><span>Community</span><span>Review</span></div>
+    <div class="screen" aria-label="The Desk window on the left, its terminal on the right">
+      <div class="win on"><b>Desk (left)</b>
+        <div class="tabs"><span>✓ Home</span><span class="now">Goals and apps</span><span>Default apps</span><span>Tweaks</span><span>Review</span></div>
         <div class="node on">☑ Make music</div>
-        <div class="kids"><div class="leaf">☑ Low-latency audio <i>needed</i></div><div class="leaf">☑ REAPER <i>one of: a music app</i></div><div class="leaf">☐ Bitwig Studio</div><div class="leaf">☑ Surge XT</div></div>
+        <div class="kids"><div class="leaf">☑ Low-latency audio <i>needed</i></div><div class="leaf">☑ REAPER <i>one of: a music app</i></div><div class="leaf">☐ Bitwig Studio</div><div class="leaf">− Audacity <i>will be removed</i></div></div>
         <div class="node">☐ Gaming</div>
         <div class="a">Helper: Make music needs a music app, and REAPER is the only one ticked. Tick another first, then you can untick it.</div>
       </div>
-      <div class="win"><b>Terminal (right)</b><div class="term"><span class="ok">✓ Update Omarchy</span> › <span class="ok">✓ Start the setup helper</span> › <span class="now">● Choose and install apps</span> › <span class="dim">Set up your own AI › Finish</span>
-<span class="dim">Step 3 of 5</span>
+      <div class="win"><b>Terminal (right)</b><div class="term"><span class="ok">Desk</span>: set up and look after this computer
 
-The setup window opened.
-Choose there; installs show
+<span class="dim">The Desk window opened.
+Choose there; changes show
 here, and here is where you
-type your password.</div></div>
+type your password.</span>
+
+==> Removing Audacity
+==> Packages</div></div>
     </div>
-    <figcaption class="cap"><span>You choose here, with the mouse</span><span>Installs show here; your password goes here</span></figcaption>
+    <figcaption class="cap"><span>You choose here, with the mouse</span><span>Changes show here; your password goes here</span></figcaption>
   </figure>
 </div></section>
 
 <section class="band"><div class="wrap two">
   <div>
     <h2>Before you start: drive Omarchy first</h2>
-    <p>If Omarchy is new to you, consider using it as it comes for a week or two before running this. Finding things yourself is how you learn to drive it, and this setup would do much of that finding for you.</p>
+    <p>If Omarchy is new to you, consider using it as it comes for a week or two first. Finding things yourself is how you learn to drive it, and Desk would do much of that finding for you. Desk always shows where things live in Omarchy's own menu, so you can do them yourself next time.</p>
     <ul>
       <li><kbd>Super</kbd> + <kbd>Space</kbd> opens the Omarchy menu. Its <b>Install</b> section has apps Omarchy picked, and <b>Setup</b> has its own tweaks: passwordless login, fingerprint, default browser and more.</li>
       <li><kbd>Super</kbd> + <kbd>K</kbd> lists every shortcut.</li>
       <li><a href="https://learn.omacom.io/2/the-omarchy-manual">The Omarchy manual</a> explains the rest.</li>
     </ul>
-    <p>Then come back when you know what you're missing.</p>
   </div>
   <div>
     <h2>Where apps come from</h2>
-    <p>Each app in the setup says where it comes from. <b>Omarchy</b> and <b>Arch</b> apps are packaged by those projects, and they come first.</p>
-    <p class="warn"><b>Community</b> apps (from the AUR, the plugin store, or someone's GitHub) can be written by anyone. This setup can't vet them: they change after any check, or stop being looked after. They start unticked. Read a community app's page and source before you tick it, and prefer Omarchy's own Install menu, where the AUR is the very last entry for the same reason.</p>
+    <p>Each app in Desk says where it comes from. <b>Omarchy</b> and <b>Arch</b> apps are packaged by those projects, and they come first.</p>
+    <p class="warn"><b>Community</b> apps (from the AUR, the plugin store, or someone's GitHub) can be written by anyone. Desk can't vet them: they change after any check, or stop being looked after. They start unticked, and the <b>Research</b> button looks up who looks after one and whether anyone has flagged it. Check first, then install: never install to try and remove later.</p>
   </div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <h2>Five steps, always shown in the terminal</h2>
-  <p>The terminal starts every step with a line like the one in the picture: a tick for steps done, a dash for steps you skipped, a yellow dot for where you are, then "Step 3 of 5". The helper sees the same line, so you can always ask it "where am I?"</p>
+  <h2>How a visit goes</h2>
+  <p>The same every time, whether it's your first visit or your fiftieth. The first time Desk opens on <b>Start</b>; after that on <b>Home</b>, which shows what's on the computer and what's new.</p>
   <ul class="rail" id="rail"></ul>
 </div></section>
 
@@ -135,64 +136,62 @@ type your password.</div></div>
   <div>
     <h2>Keys you'll use</h2>
     <ul class="keys">
-      <li>Click a goal to tick it: its apps branch out below it. Click an app to tick or untick it</li>
+      <li>Click a goal to tick it: its apps branch out below it. Click an app to tick it, or an installed one to remove it</li>
       <li>Click the tabs at the top to move around, or <b>Next</b> at the bottom</li>
-      <li><kbd>Super</kbd> + <kbd>←</kbd> / <kbd>→</kbd> move between the window and the terminal (or click)</li>
+      <li><kbd>Super</kbd> + drag a window to swap Desk and the terminal; <kbd>Super</kbd> + right-drag resizes</li>
       <li><kbd>Super</kbd> + <kbd>V</kbd> paste, in a terminal too</li>
       <li><kbd>Super</kbd> + <kbd>K</kbd> every Omarchy shortcut</li>
-      <li><kbd>Super</kbd> + <kbd>W</kbd> close a window</li>
+      <li><kbd>Super</kbd> + <kbd>W</kbd> close a window; Desk also has <b>Quit</b> at the top right</li>
     </ul>
-    <p class="small" style="margin-top:12px">Before and after the setup window, the terminal asks a few questions. When you're asked a yes-or-no question, type <kbd>y</kbd> or <kbd>n</kbd> and press <kbd>Enter</kbd>; just <kbd>Enter</kbd> picks the capital letter shown, as in [Y/n].</p>
+    <p class="small" style="margin-top:12px">When the terminal asks a yes-or-no question, type <kbd>y</kbd> or <kbd>n</kbd> and press <kbd>Enter</kbd>; just <kbd>Enter</kbd> picks the capital letter shown, as in [Y/n].</p>
   </div>
   <div>
     <h2>Your password</h2>
-    <p>Installing asks for the password you log in with. Nothing appears while you type it, not even dots: that's normal. Type it and press <kbd>Enter</kbd>.</p>
+    <p>Installing and removing apps asks for the password you log in with. Nothing appears while you type it, not even dots: that's normal. Type it and press <kbd>Enter</kbd>.</p>
     <p class="warn">Only ever type your password into the terminal, when it asks. The helper AI will never ask for it, and you should never give it to anyone.</p>
     <h2 style="margin-top:28px">If it stops or restarts</h2>
-    <p>Nothing is lost. After a restart, log in: the setup opens again by itself and carries on where it was, skipping what's already done.</p>
-    <p>If it doesn't open, come back to this page and paste the same line again, or open a terminal and type <code>desk-stack</code>. Either way it carries on; it never starts over.</p>
+    <p>Nothing is lost. Open Desk again from the menu (<kbd>Super</kbd> + <kbd>Space</kbd> → <b>Desk</b>), or paste the same line again: it opens on Home with everything you chose kept.</p>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap two">
   <div>
-    <h2>Afterwards</h2>
-    <p><code>desk-picks</code> in a terminal reopens the goals and app lists: add a goal, drop one, or tick apps you skipped. It shows what's ready and what's missing.</p>
-    <p><code>desk-stack update</code> brings Omarchy, your apps and the list up to date in one go.</p>
-    <p>If you chose Local AI, press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>A</kbd> and pick pi. Ask it anything about this computer, for example "what can my AI do?", or "install the apps for my new goal".</p>
+    <h2>Coming back</h2>
+    <p>Open Desk from the menu whenever you like. Home shows your goals and what's missing, new apps on the list for your goals, waiting Omarchy updates and your AI. Add a goal, tick apps you skipped, remove ones you don't use, change your default apps and tweaks, or run the Security check after you've added things.</p>
+    <p>If you chose Local AI, press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>A</kbd> and pick pi. Ask it anything about this computer, for example "what can my AI do?"</p>
   </div>
   <div>
     <h2>What it doesn't do</h2>
-    <p>It doesn't copy anyone's settings or accounts: every app starts fresh and asks its own first questions. It installs nothing you didn't tick. Afterwards nothing of the setup runs in the background; only your own AI does, if you chose one.</p>
-    <p>The helper AI runs on this computer, offline. What you ask it never leaves the machine, and it's deleted at the end unless you chose your own AI.</p>
+    <p>It doesn't copy anyone's settings or accounts: every app starts fresh and asks its own first questions. It changes nothing you didn't choose. Between visits nothing of Desk runs in the background; only your own AI does, if you chose one.</p>
+    <p>The helper AI runs on this computer, offline. What you ask it never leaves the machine. Once your own AI is set up, the helper hands over to it.</p>
   </div>
 </div></section>
 
-<footer class="band alt"><div class="wrap">Made for Omarchy. Extras marked "community" in the lists are made by other Omarchy users and aren't checked by the list's makers.</div></footer>
+<footer class="band alt"><div class="wrap">Made for Omarchy. Items marked "community" are made by other Omarchy users and aren't checked by Desk's makers.</div></footer>
 
 <script>
 {
   const steps = [
-    {t:"Update Omarchy", c:"#3b4fd8", s:"Brings the system up to date",
-     does:"Updates Omarchy and everything already installed, so the rest starts from current versions. It may ask for your password and ask to restart.",
-     you:["Say yes to the update (recommended).","If it restarts: just log in. The setup opens again by itself at step 2."],
-     helper:"Not yet: it starts in step 2."},
-    {t:"Start the setup helper", c:"#4fc1c6", s:"A small AI that explains each step",
-     does:"Downloads a small AI (about 2 GB, chosen to fit this computer). It lives in the right-hand panel of the setup window, and in its own window for the steps after. While it downloads you carry on; it joins in when ready.",
-     you:["Say yes to have it (recommended if you're new to Linux), or no to go on without.","Press Enter if you'd rather not wait for the download: it joins in later."],
-     helper:"Type a question and press Enter. On every new tab it starts fresh and says what that tab is for, and it sees what you've ticked. Ask it for an app that isn't on the lists, and the setup adds it to Review for you to keep or drop. It can't install anything itself."},
-    {t:"Choose and install apps", c:"#8fd0a8", s:"In the setup window, by clicking",
-     does:"A window opens with tabs. Goals and apps: tick what this computer is for (everyday use, gaming, streaming, music, video, photos, coding, remote access, VPN and passwords, your own AI), and each goal's apps branch out below it, the suggestions ticked. Community: optional plugins other people like. Tweaks: Omarchy's own settings (passwordless login, keyboard layouts, default browser…), opened right away, each showing where it lives in the Omarchy menu. Review: everything at once, then one Install button. Every item has an ⓘ button: press it and the helper checks the item live and explains what it is, how to use it and why it's there. The terminal beside it shows each install.",
-     you:["Untick apps you don't want. A few can't be unticked while their goal is ticked, because the goal doesn't work without them; the window says why.","Press Install on Review. When the terminal asks for your password, click it, type it and press Enter (nothing shows while you type).","Press Continue the setup when it's done."],
-     helper:"Press ⓘ on anything. Or ask: \"I mostly watch films and play a few games, what should I tick?\" \"What's the difference between REAPER and Bitwig?\" \"I'd like Edge as my browser.\""},
-    {t:"Set up your own AI", c:"#f29b4c", s:"Only if you chose Local AI",
-     does:"If Local AI is one of your goals, this picks the best AI for this computer, checked live against its memory and graphics, and opens its own checklist (chat, coding agent, pictures, voice). The small helper hands over to it. If Local AI isn't a goal, this step is skipped.",
-     you:["Tick what you'd like your AI to do. Downloads can be large: it tells you the size first."],
-     helper:"It closes before this step to free memory; your own AI takes over at the end."},
-    {t:"Finish", c:"#e8452c", s:"What's ready, what to do next",
-     does:"Shows which goals are fully set up, what's missing and why, and how to reach your AI. Then it removes the small helper, and offers to remove anything it installed only for the helper.",
-     you:["Read the summary. Press Enter to close the helper and finish."],
-     helper:"Deleted here, unless it became your own AI."}
+    {t:"Omarchy update first", c:"#3b4fd8", s:"Only when one is waiting",
+     does:"Desk checks whether Omarchy has an update. If it has, it offers it first, so everything after starts from the newest Omarchy. It may ask for your password and to restart.",
+     you:["Say yes to the update (recommended).","If it restarts: log in, then open Desk from the menu: Super + Space → Desk."],
+     helper:"Not yet: the window opens next."},
+    {t:"Choose in the window", c:"#4fc1c6", s:"By clicking; nothing changes yet",
+     does:"Goals and apps: tick what this computer is for, and each goal's apps branch out below it, the suggestions ticked. Default apps: your browser, text editor and terminal. Community: optional plugins other people like. Your AI: what an AI on this computer should do. Tweaks: handy shortcuts, Omarchy's own settings, and Desk's menu entry. Security check: what's on the computer from community sources. Every item has an ⓘ button: the helper checks it live and explains it.",
+     you:["Tick what you want; untick installed apps you'd like removed. A few can't be unticked while their goal is ticked, because the goal doesn't work without them; the window says why.","Default apps and tweaks offer Show me how, to do it yourself in Omarchy's menu."],
+     helper:"Press ⓘ on anything. Or ask: \"I mostly watch films and play a few games, what should I tick?\" \"What's the difference between REAPER and Bitwig?\" The helper is a small AI (about 2 GB) that you turn on in the window; it runs on this computer."},
+    {t:"Review and apply", c:"#8fd0a8", s:"One button for every change",
+     does:"Review lists everything to install and remove. Community apps are grouped, with Research and Remove buttons, and you confirm you've read what they do. Then one button applies it all; the terminal shows each change.",
+     you:["Press the button on Review. When the terminal asks for your password, click it, type it and press Enter (nothing shows while you type).","When it's done: Back to Home to carry on, or Close Desk."],
+     helper:"Ask what went wrong if anything didn't install."},
+    {t:"Your own AI", c:"#f29b4c", s:"Only if you chose Local AI",
+     does:"After Desk closes, the local AI kit picks the best AI for this computer, checked live against its memory and graphics, and sets up what you ticked on the Your AI tab. Downloads can be large; it says the size first.",
+     you:["Answer its questions in the terminal."],
+     helper:"Steps aside to free memory; your own AI takes over from here, Desk's helper included."},
+    {t:"Next time", c:"#e8452c", s:"Super + Space → Desk",
+     does:"Desk is in the Omarchy menu (turn it off on the Tweaks tab). It opens on Home: your goals and what's missing, new apps for your goals, updates, and your AI. Each visit fetches the newest Desk.",
+     you:["Open it whenever you want to add, remove or change something."],
+     helper:"Ask \"what should I do next?\" on Home."}
   ];
   const esc = v => String(v).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
   document.getElementById("rail").innerHTML = steps.map((x,i) =>
@@ -204,12 +203,6 @@ type your password.</div></div>
       <div><h4>The helper</h4><p>${esc(x.helper)}</p></div></div></div></article>`).join("");
 
   const line = document.getElementById("goLine");
-  // The build writes the site's address in; opened from the bundle there is none.
-  if (!/^https?:/.test(line.dataset.url || "")) {
-    document.getElementById("goBox").hidden = true;
-    document.getElementById("online").hidden = true;
-    document.getElementById("offline").classList.remove("small");
-  }
   const btn = document.getElementById("copy");
   btn.addEventListener("click", async () => {
     // Highlight the line too: on Linux, middle-click pastes the highlighted text.
