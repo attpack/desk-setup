@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desk: set up your Omarchy computer</title>
-<meta name="claude:search" content="A step-by-step guide for people new to Linux to setting up an Omarchy computer from one line typed in a terminal. It shows the setup window with its goal tree and the terminal beside it as a live log, a small helper AI that explains each step, the five steps with what each asks, and what to do after a restart. Like a printed quick-start leaflet on a deep navy page.">
+<meta name="claude:search" content="A step-by-step guide for people new to Linux to setting up an Omarchy computer from one line typed in a terminal. It shows the setup window with its goal tree and the terminal beside it as a live log, your own AI set up first and then helping beside the window, the six steps with what each asks, and what to do after a restart. Like a printed quick-start leaflet on a deep navy page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono&display=swap" rel="stylesheet">
 <style>
@@ -78,20 +78,20 @@ footer{color:var(--soft);font-size:14px}
 <section class="band"><div class="wrap top">
   <div>
     <h1>Desk: one line to set up your Omarchy computer, and look after it</h1>
-    <p class="lead">Desk sets up your computer around what you want it to do: everyday use, gaming, music, your own AI. You choose in a window with tabs, by clicking; the terminal beside it shows every change as it happens. A small helper AI explains anything you point at. Come back any time to add or remove apps, change defaults and tweaks, or check what's on the computer.</p>
+    <p class="lead">Desk sets up your computer around what you want it to do: everyday use, gaming, music, your own AI. You choose in a window with tabs, by clicking; the terminal beside it shows every change as it happens. Your own AI is set up first, and then helps you with everything after. Come back any time to add or remove apps, change defaults and tweaks, or check what's on the computer.</p>
     <div class="go" id="goBox"><code id="goLine" data-url="https://attpack.github.io/desk-setup">curl -fsSL https://attpack.github.io/desk-setup/go | bash</code><button id="copy" type="button">Copy</button></div>
     <p class="how" id="online">Click <b>Copy</b>, press <kbd>Super</kbd> + <kbd>Enter</kbd> to open a terminal, then middle-click in it (or press <kbd>Super</kbd> + <kbd>V</kbd>) to paste, and press <kbd>Enter</kbd>. Super is the key with the Windows logo.</p>
-    <p class="small">You only need the line once: Desk adds itself to the Omarchy menu, so next time it's <kbd>Super</kbd> + <kbd>Space</kbd> → <b>Desk</b>. Each time, it fetches the newest Desk.</p>
+    <p class="small">You only need the line once: Desk adds itself to the Omarchy menu, so next time it's <kbd>Super</kbd> + <kbd>Space</kbd> → <b>Desk</b>, or type <code>desk</code> in a terminal. Each time, it fetches the newest Desk.</p>
     <p class="small">The first visit takes 20 to 40 minutes, most of it downloads. Keep the computer plugged in and online.</p>
   </div>
   <figure style="margin:0">
     <div class="screen" aria-label="The Desk window on the left, its terminal on the right">
       <div class="win on"><b>Desk (left)</b>
-        <div class="tabs"><span>✓ Home</span><span class="now">Goals and apps</span><span>Default apps</span><span>Tweaks</span><span>Review</span></div>
+        <div class="tabs"><span>✓ Home</span><span>✓ Your AI</span><span class="now">Goals and apps</span><span>Review</span></div>
         <div class="node on">☑ Make music</div>
         <div class="kids"><div class="leaf">☑ Low-latency audio <i>needed</i></div><div class="leaf">☑ REAPER <i>one of: a music app</i></div><div class="leaf">☐ Bitwig Studio</div><div class="leaf">− Audacity <i>will be removed</i></div></div>
         <div class="node">☐ Gaming</div>
-        <div class="a">Helper: Make music needs a music app, and REAPER is the only one ticked. Tick another first, then you can untick it.</div>
+        <div class="a">Desk: Make music needs a music app, and REAPER is the only one ticked. Tick another first, then you can untick it.</div>
       </div>
       <div class="win"><b>Terminal (right)</b><div class="term"><span class="ok">Desk</span>: set up and look after this computer
 
@@ -141,16 +141,16 @@ type your password.</span>
       <li><kbd>Super</kbd> + drag a window to swap Desk and the terminal; <kbd>Super</kbd> + right-drag resizes</li>
       <li><kbd>Super</kbd> + <kbd>V</kbd> paste, in a terminal too</li>
       <li><kbd>Super</kbd> + <kbd>K</kbd> every Omarchy shortcut</li>
-      <li><kbd>Super</kbd> + <kbd>W</kbd> close a window; Desk also has <b>Quit</b> at the top right</li>
+      <li><kbd>Super</kbd> + <kbd>W</kbd> close a window; Desk has <b>Close Desk</b> at the top right. Anything still running finishes in the terminal first</li>
     </ul>
     <p class="small" style="margin-top:12px">When the terminal asks a yes-or-no question, type <kbd>y</kbd> or <kbd>n</kbd> and press <kbd>Enter</kbd>; just <kbd>Enter</kbd> picks the capital letter shown, as in [Y/n].</p>
   </div>
   <div>
     <h2>Your password</h2>
     <p>Installing and removing apps asks for the password you log in with. Nothing appears while you type it, not even dots: that's normal. Type it and press <kbd>Enter</kbd>.</p>
-    <p class="warn">Only ever type your password into the terminal, when it asks. The helper AI will never ask for it, and you should never give it to anyone.</p>
+    <p class="warn">Only ever type your password into the terminal, when it asks. Desk and your AI will never ask for it in a window, and you should never give it to anyone.</p>
     <h2 style="margin-top:28px">If it stops or restarts</h2>
-    <p>Nothing is lost. Open Desk again from the menu (<kbd>Super</kbd> + <kbd>Space</kbd> → <b>Desk</b>), or paste the same line again: it opens on Home with everything you chose kept.</p>
+    <p>What was installed stays installed. Open Desk again from the menu (<kbd>Super</kbd> + <kbd>Space</kbd> → <b>Desk</b>), or paste the same line again: it opens on Home. Your choices are saved when you press Install, so ticks you hadn't installed yet need ticking again.</p>
   </div>
 </div></section>
 
@@ -158,12 +158,13 @@ type your password.</span>
   <div>
     <h2>Coming back</h2>
     <p>Open Desk from the menu whenever you like. Home shows your goals and what's missing, new apps on the list for your goals, waiting Omarchy updates and your AI. Add a goal, tick apps you skipped, remove ones you don't use, change your default apps and tweaks, or run the Security check after you've added things.</p>
-    <p>If you chose Local AI, press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>A</kbd> and pick pi. Ask it anything about this computer, for example "what can my AI do?"</p>
+    <p>Your AI is there between visits too: <b>Open my AI</b> on Home opens the agent you chose (pi in a terminal, or Hermes' own window). Ask it anything about this computer, for example "what's on my wish list?"</p>
   </div>
   <div>
     <h2>What it doesn't do</h2>
-    <p>It doesn't copy anyone's settings or accounts: every app starts fresh and asks its own first questions. It changes nothing you didn't choose. Between visits nothing of Desk runs in the background; only your own AI does, if you chose one.</p>
-    <p>The helper AI runs on this computer, offline. What you ask it never leaves the machine. Once your own AI is set up, the helper hands over to it.</p>
+    <p>It doesn't copy anyone's settings or accounts: every app starts fresh and asks its own first questions. It changes nothing you didn't choose. Between visits, Desk itself runs only the daily backup, if you turn it on. Your AI's own parts may run too: Lemonade, and Hermes' scheduled check-ups if you give it that job.</p>
+    <p>Your AI runs on this computer, offline. What you ask it never leaves the machine. Before it's set up, the ⓘ buttons show what Desk looks up live.</p>
+    <p>Your AI's agent is your choice. <b>pi</b> runs commands as soon as it decides to, so read what it says it will do. <b>Hermes</b> is set by Desk to ask before it installs anything. Either way, Desk never gives an agent permission to skip asking.</p>
   </div>
 </div></section>
 
@@ -175,23 +176,27 @@ type your password.</span>
     {t:"Omarchy update first", c:"#3b4fd8", s:"Only when one is waiting",
      does:"Desk checks whether Omarchy has an update. If it has, it offers it first, so everything after starts from the newest Omarchy. It may ask for your password and to restart.",
      you:["Say yes to the update (recommended).","If it restarts: log in, then open Desk from the menu: Super + Space → Desk."],
-     helper:"Not yet: the window opens next."},
-    {t:"Choose in the window", c:"#4fc1c6", s:"By clicking; nothing changes yet",
-     does:"Goals and apps: tick what this computer is for, and each goal's apps branch out below it, the suggestions ticked. Default apps: your browser, text editor and terminal. Community: optional plugins other people like. Your AI: what an AI on this computer should do. Tweaks: handy shortcuts, Omarchy's own settings, and Desk's menu entry. Security check: what's on the computer from community sources. Every item has an ⓘ button: the helper checks it live and explains it.",
-     you:["Tick what you want; untick installed apps you'd like removed. A few can't be unticked while their goal is ticked, because the goal doesn't work without them; the window says why.","Default apps and tweaks offer Show me how, to do it yourself in Omarchy's menu."],
-     helper:"Press ⓘ on anything. Or ask: \"I mostly watch films and play a few games, what should I tick?\" \"What's the difference between REAPER and Bitwig?\" The helper is a small AI (about 2 GB) that you turn on in the window; it runs on this computer."},
-    {t:"Review and apply", c:"#8fd0a8", s:"One button for every change",
-     does:"Review lists everything to install and remove. Community apps are grouped, with Research and Remove buttons, and you confirm you've read what they do. Then one button applies it all; the terminal shows each change.",
-     you:["Press the button on Review. When the terminal asks for your password, click it, type it and press Enter (nothing shows while you type).","When it's done: Back to Home to carry on, or Close Desk."],
-     helper:"Ask what went wrong if anything didn't install."},
-    {t:"Your own AI", c:"#f29b4c", s:"Only if you chose Local AI",
-     does:"After Desk closes, the local AI kit picks the best AI for this computer, checked live against its memory and graphics, and sets up what you ticked on the Your AI tab. Downloads can be large; it says the size first.",
-     you:["Answer its questions in the terminal."],
-     helper:"Steps aside to free memory; your own AI takes over from here, Desk's helper included."},
+     ai:"Not yet: the window opens next."},
+    {t:"Your AI", c:"#f29b4c", s:"First, so it can help with the rest",
+     does:"Tick what an AI on this computer should do, choose a model (Desk compares Omarchy's and Lemonade's live, against this computer's memory), and choose its agent: pi or Hermes. The tab shows how they differ; the choice is yours. Then Set up my AI does it all in the terminal: the model, the agent with Desk's safe settings and skills, then the local AI kit for the rest. Downloads can be large; it says the size first.",
+     you:["Choose, then press Set up my AI. Carry on with the other tabs while it downloads.","To stop a download, click the terminal and press Ctrl + C."],
+     ai:"Not set up yet. The ⓘ buttons show what Desk looks up live about each item."},
+    {t:"Choose apps", c:"#4fc1c6", s:"By clicking; nothing changes yet",
+     does:"Goals and apps: tick what this computer is for, and each goal's apps branch out below it, the suggestions ticked. Community: optional plugins other people like. Friends: what people you follow recommend. Every item has an ⓘ button that checks it live.",
+     you:["Tick what you want; untick installed apps you'd like removed. A few can't be unticked while their goal is ticked, because the goal doesn't work without them; the window says why."],
+     ai:"Type a question beside the window: \"I mostly watch films and play a few games, what should I tick?\" Your agent opens beside Desk and takes you through it."},
+    {t:"Review and Install", c:"#8fd0a8", s:"One button for every app change",
+     does:"Review lists everything to install and remove. Community apps are grouped, with Research and Remove buttons, and you confirm you've read what they do. Then one button applies it all; the terminal shows each change. Your choices are saved now. Apps that need a guide rather than a click go on your wish list.",
+     you:["Press Install. When the terminal asks for your password, click it, type it and press Enter (nothing shows while you type).","When it's done: Back to choosing for another round, or carry on below."],
+     ai:"Ask what went wrong if anything didn't install."},
+    {t:"Your AI at work, defaults and tweaks", c:"#b48cf2", s:"Each button changes things at once",
+     does:"Your AI at work has the wish list: Install it with pi (or Hermes) hands each one to your agent, which takes you through it one step at a time; the installer still runs in Desk's terminal when you press Start. Default apps (your browser, text editor and terminal) and Tweaks (handy shortcuts, Omarchy's own settings, Desk's menu entry) open once your AI is set up. Then the Security check and Backup.",
+     you:["Default apps and tweaks also offer Show me how, to do it yourself in Omarchy's menu.","Close Desk when you're done: anything still running finishes in the terminal first."],
+     ai:"Your agent answers here, one window at a time, beside Desk."},
     {t:"Next time", c:"#e8452c", s:"Super + Space → Desk",
-     does:"Desk is in the Omarchy menu (turn it off on the Tweaks tab). It opens on Home: your goals and what's missing, new apps for your goals, updates, and your AI. Each visit fetches the newest Desk.",
+     does:"Desk is in the Omarchy menu (turn it off on the Tweaks tab). It opens on Home: your goals and what's missing, new apps for your goals, updates, your wish list and your AI. Each visit fetches the newest Desk.",
      you:["Open it whenever you want to add, remove or change something."],
-     helper:"Ask \"what should I do next?\" on Home."}
+     ai:"Ask \"what should I do next?\" on Home."}
   ];
   const esc = v => String(v).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
   document.getElementById("rail").innerHTML = steps.map((x,i) =>
@@ -200,7 +205,7 @@ type your password.</span>
     `<article class="step" id="step-${i+1}" style="--c:${x.c}"><div class="n">${i+1}</div><div>
       <h3>${esc(x.t)}</h3><p>${esc(x.does)}</p>
       <div class="cols"><div><h4>You</h4><ul>${x.you.map(y=>`<li>${esc(y)}</li>`).join("")}</ul></div>
-      <div><h4>The helper</h4><p>${esc(x.helper)}</p></div></div></div></article>`).join("");
+      <div><h4>Your AI</h4><p>${esc(x.ai)}</p></div></div></div></article>`).join("");
 
   const line = document.getElementById("goLine");
   const btn = document.getElementById("copy");
